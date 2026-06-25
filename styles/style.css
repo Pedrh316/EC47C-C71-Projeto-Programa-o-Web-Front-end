@@ -1,0 +1,101 @@
+
+*{
+    box-sizing: border-box;
+    font-family:Arial, Helvetica, sans-serif;
+    margin:0;
+}
+
+a{
+    display:block;
+    text-decoration: none;
+}
+
+body{
+    overflow-y:scroll;
+    min-height:100vh;
+    display:flex;
+    flex-direction: column;
+}
+main{
+    flex-grow:1;
+}
+
+header, main {
+    margin-bottom:2rem;
+}
+
+header .content-container{
+    max-width:600px;
+    width:100%;
+    margin:3rem auto;
+}
+
+.container{
+    max-width:800px;
+    margin:0 auto;
+}
+
+ul{
+    list-style-type: none;
+}
+
+p{
+    line-break:anywhere;
+    margin-block:1rem;
+}
+
+
+#menu{
+    position:fixed;
+    top:0;
+    left:0;
+    right:0;
+    z-index:1000;
+}
+
+#menu, footer{
+    color:white;
+    background-color: rgb(170, 94, 31);
+}
+
+#menu .container{
+    display:flex;
+    justify-content: space-between;
+}
+
+#menu ul{
+    display:flex;
+    list-style: none;
+}
+
+#menu a, footer a{
+    display:flex;
+    gap:.5rem;
+    color:white;
+    font-weight: bold;
+    text-decoration: none;
+    padding:1rem;
+    transition:.3s;
+    width:max-content;
+}
+#menu a:hover, footer a:hover{
+    color:rgb(170, 94, 31);
+    background-color:white;
+}
+
+footer a{
+    margin:0 auto;
+}
+
+[class^="icon"]{
+    display:block;
+    width:1rem;
+    aspect-ratio: 1;
+}
+
+#menu a:hover .icon, #menu a .icon-brown{
+    display:none;
+}
+#menu a:hover .icon-brown, #menu a .icon{
+    display:block;
+}

@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./styles/style.css"/>
+    <link rel="stylesheet" href="./styles/menu.css"/>
+    <style>
+
+        header *:not(input){
+            text-align:center;
+            color:white;
+        }
+
+        header h1{
+            margin-bottom:2rem;
+        }
+        header h2{
+            margin-bottom:1.5rem;
+        }
+
+        header p{
+            letter-spacing: 2px;
+            word-spacing: .5rem;
+            line-height:1.5;
+        }
+
+        header{
+            padding:2rem;
+            width:100%;
+            background-image:linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url(./images/headerBackground.jpg);
+            background-size:cover;            
+        }
+        header .content-container{
+            max-width:600px;
+            width:100%;
+            margin:3rem auto;
+        }
+
+
+        main form, main ul{
+            display:block;
+            max-width:400px;
+            margin:0 auto 1rem;
+            padding:0;
+        }
+
+        main ul li{
+            margin-bottom:1rem;
+        }
+
+        ul li p{
+            margin-bottom:.3rem;
+        }
+
+        main form, #pageTitle{
+            margin-top:3rem;
+        }
+
+        input, label{
+            display:block;
+            width:100%;
+        }
+        label{
+            margin-bottom:1rem;
+        }
+        input{
+            padding:.5rem;
+            margin-top:.5rem;
+        }
+
+        .buttons-container, .deleteBtn{
+            display:flex;
+            gap:1rem;
+            color:white;
+        }
+        .buttons-container, .usersListItem{
+            flex-wrap:wrap;
+        }
+
+
+        button{
+            font-size:1rem;
+            padding:1rem;
+            background-color: rgb(42, 133, 175);
+            border-radius:.5rem;
+            border:none;
+        }
+        button:hover{
+            background-color: rgb(34, 107, 141);
+        }
+
+        .usersListItem{
+            display:flex;
+            justify-content: space-between;
+            gap:1rem;
+            padding:1rem;
+            background-color:rgb(194, 204, 200);
+            border-radius:1rem;
+        }
+        .deleteBtn{
+            padding:.5rem;
+        }
+
+        .label-icon-container{
+            display:flex;
+            gap:1rem;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #search-icon{
+            width:2rem;
+        }
+
+    </style>
+</head>
+<body>
+    <nav id="menu">
+        <div class="container">
+            
+            <div class="left">
+                
+            </div>
+            <div class="right">
+                <ul>
+                    <li><a href="./index.html"><img src="./icons/home.svg" class="icon"/><img src="./icons/home-brown.svg" class="icon-brown"/> Página inicial</a></li>
+                    <li><a href="./adm.html">ADM</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <header>
+        <div class="content-container">
+            <h1>Instituto Verde Paraná</h1>
+            <h2>Seja um membro e declare seu apoio ao nosso projeto!!</h2>
+            <form id="userSignUpForm">
+            <label>
+                <div class="label-icon-container">
+                    <img id="search-icon" src="./icons/search.svg" class="icon"/>
+                    Pesquisar por nome de usuário
+                </div>
+                <input id="search" type="search" name="search" placeholder="João" onkeyup="searchUsers()"/>
+            </label>
+            <label>
+                Nome de usuário:
+                <input id="name" type="text" name="name" placeholder="ex:João"/>
+            </label>
+            <label>
+                Email:
+                <input id="email" type="email" name="email" placeholder="ex:Joao@gmail.com"/>
+            </label>
+            <div class="buttons-container">
+                <button type="button" id="limparBtn">Limpar</button>
+                <button type="button" id="deleteAllUsersBtn">Excluir todos os usuarios</button>
+                <button type="submit">Cadastrar</button>
+            </div>
+        </form>
+        </div>
+        
+    </header>
+    <main class="container">                
+        <h2 id="no-users-warning">Nenhum membro encontrado</h2>
+        <ul id="usersList">
+
+        </ul>
+    </main>
+    <footer>
+        <a target="_blank" href="./Curriculo.pdf">Currículo Pessoal</a>
+    </footer>
+    <script>
+        const usersList = document.getElementById("usersList");
+        const noUsersWarning = document.getElementById("no-users-warning");
+        const userSignUpForm = document.getElementById("userSignUpForm");
+        const limparBtn = document.getElementById("limparBtn");
+        const nameInput = document.getElementById("name");
+        const emailInput = document.getElementById("email");
+        const searchInput = document.getElementById("search");
+        const deleteAllUsersBtn = document.getElementById("deleteAllUsersBtn");
+        
+        const limpar = () => {
+            nameInput.value = ""
+            emailInput.value = "";
+            searchInput.value = "";
+        }
+
+        const deleteAllUsers = () => {
+            users = [];
+            updateUsersList();
+            updateUsersLocalStorage();
+        }
+        
+        const getUsers = () => {
+            try{
+                return JSON.parse(localStorage.getItem("users"));                
+            } catch(e){ return []; }            
+        }
+        
+        const updateUsersLocalStorage = (users) => {
+            localStorage.setItem("users", JSON.stringify(users));
+        }
+        
+        const saveUser = () => {
+            const submitDate = new Date(Date.now()).toLocaleString("pt-BR"); 
+            if(nameInput.value.trim() == "" || emailInput.value.trim() == "") return alert("Preencha os campos nome e email!");
+            users = [{name:nameInput.value, email:emailInput.value, date:submitDate}, ...users];
+            updateUsersLocalStorage(users)
+            updateUsersList();
+        }
+        
+        const deleteUser = (index) => {            
+            users.splice(index, 1);
+            updateUsersLocalStorage(users)
+            updateUsersList();
+        }
+
+        const searchUsers = () => {
+            console.log(searchInput.value);
+            users = JSON.parse(localStorage.getItem("users"));
+            if(searchInput.value.trim() != "") users = users.filter(user => user.name.includes(searchInput.value));
+            updateUsersList();
+        }
+        
+        const updateUsersList = () => {
+            usersList.innerHTML = "";
+            for(const [index, user] of users.entries()){
+                let li = document.createElement("li");                
+                li.className = "usersListItem";
+                li.innerHTML = `
+                <div>
+                    <p><b>Nome</b>:${user.name}</p>
+                    <p><b>Email</b>:${user.email}</p>
+                    <p><b>Data de envio</b>: ${user.date}</p>
+                    </div>
+                    <div>
+                        <button class="deleteBtn" onclick="deleteUser(${index})">
+                            Deletar
+                            <img class="icon" src="./icons/trash.svg" alt="delete"/>
+                        </button>
+                    </div>
+                `;
+                usersList.appendChild(li);
+            }
+            
+            noUsersWarning.style.display = users.length == 0 ? "block" : "none";            
+        }
+                
+        let users = getUsers();
+        updateUsersList();
+        
+        userSignUpForm.addEventListener("submit", (e) => {
+            e.preventDefault();
+            saveUser();
+        })            
+        
+        limparBtn.addEventListener("click", limpar);
+
+        deleteAllUsersBtn.addEventListener("click", deleteAllUsers);
+    </script>
+</body>
+</html>
