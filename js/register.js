@@ -22,7 +22,9 @@ const deleteAllUsers = () => {
 
 const getUsers = () => {
     try{
-        return JSON.parse(localStorage.getItem("users"));                
+        res = JSON.parse(localStorage.getItem("users"));
+        if(res == null){return [];}
+        else {return JSON.parse(localStorage.getItem("users"));}
     } catch(e){ return []; }            
 }
 
