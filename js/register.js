@@ -53,6 +53,7 @@ const searchUsers = () => {
 
 const updateUsersList = () => {
     usersList.innerHTML = "";
+    if(users == null) return;
     for(const [index, user] of users.entries()){
         let li = document.createElement("li");                
         li.className = "usersListItem";
