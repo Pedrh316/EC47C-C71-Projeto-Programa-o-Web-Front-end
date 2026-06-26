@@ -6,6 +6,7 @@ const nameInput = document.getElementById("name");
 const emailInput = document.getElementById("email");
 const searchInput = document.getElementById("search");
 const deleteAllUsersBtn = document.getElementById("deleteAllUsersBtn");
+const submitBtn = document.getElementById("submitBtn");
 
 const limpar = () => {
     nameInput.value = ""
@@ -77,8 +78,7 @@ const updateUsersList = () => {
 let users = getUsers();
 updateUsersList();
 
-userSignUpForm.addEventListener("submit", (e) => {
-    e.preventDefault();
+submitBtn.addEventListener("click", (e) => {    
     saveUser();
 })            
 
